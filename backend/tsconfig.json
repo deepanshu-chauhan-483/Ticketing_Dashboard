@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",                  // modern JS target
+    "module":"CommonJS",                  // ESM output
+    "lib": ["ES2022"],                   // modern JS library
+    "outDir": "dist",
+    "rootDir": "src",
+    "strict": true,
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "forceConsistentCasingInFileNames": true,
+    "types": ["node"]
+  },
+  "ts-node": {
+    "swc": false                        // optional, ensures pure ts-node ESM
+  },
+  "include": ["src/**/*"]
+}

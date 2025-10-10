@@ -1,0 +1,21 @@
+# Use Node 20 LTS Alpine
+FROM node:20-alpine
+
+# Set working directory
+WORKDIR /usr/src/app
+
+# Copy package files and install dependencies
+COPY package*.json ./
+RUN npm ci --only=production
+
+# Copy source code
+COPY . .
+
+# Build TypeScript to dist/
+RUN npm run build
+
+# Expose port
+EXPOSE 4000
+
+# Run compiled server
+CMD ["node", "dist/server.js"]
